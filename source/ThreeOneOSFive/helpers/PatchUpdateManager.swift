@@ -25,7 +25,7 @@ final class PatchUpdateManager: ObservableObject {
         do {
             var request = URLRequest(url: Self.releasesAPI)
             request.timeoutInterval = 15
-            request.setValue("MinhDuc/1.0", forHTTPHeaderField: "User-Agent")
+            request.setValue("NEXORA/1.0", forHTTPHeaderField: "User-Agent")
             request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
 
             let (data, response) = try await URLSession.shared.data(for: request)

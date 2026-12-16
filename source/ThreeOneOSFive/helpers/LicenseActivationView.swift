@@ -50,7 +50,7 @@ struct LicenseActivationView: View {
                                 RoundedRectangle(cornerRadius: 25, style: .continuous)
                                     .fill(
                                         RadialGradient(
-                                            colors: [ProTheme.gold.opacity(0.10), .clear],
+                                            colors: [Color.purple.opacity(0.12), .clear],
                                             center: .top,
                                             startRadius: 0,
                                             endRadius: 220
@@ -62,7 +62,7 @@ struct LicenseActivationView: View {
                             RoundedRectangle(cornerRadius: 25, style: .continuous)
                                 .stroke(ProTheme.goldGradient, lineWidth: 1.3)
                         )
-                        .shadow(color: ProTheme.gold.opacity(0.18), radius: 18)
+                        .shadow(color: Color.purple.opacity(0.20), radius: 18)
                         .padding(.horizontal, 22)
                         .padding(.top, 26)
                         .id("activation-card")
@@ -145,7 +145,7 @@ struct LicenseActivationView: View {
             .scaleEffect(appeared ? 1 : 0.7)
 
             HStack(spacing: 8) {
-                Text("MINH DUC")
+                Text("NEXORA")
                     .font(.system(size: 30, weight: .black, design: .rounded))
                     .tracking(2.5)
                     .foregroundStyle(ProTheme.titleGradient)
@@ -187,7 +187,7 @@ struct LicenseActivationView: View {
                     .font(.system(size: 11, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white.opacity(0.55))
 
-                Text("Package: MinhDuc")
+                Text("Package: NEXORA")
                     .font(.system(size: 11, weight: .bold, design: .rounded))
                     .foregroundStyle(ProTheme.gold.opacity(0.9))
             }
@@ -204,7 +204,7 @@ struct LicenseActivationView: View {
         HStack(spacing: 10) {
             ZStack {
                 Circle()
-                    .fill(ProTheme.gold.opacity(0.18))
+                    .fill(Color.purple.opacity(0.20))
                     .frame(width: 34, height: 34)
 
                 Image(systemName: manager.isBusy ? "arrow.triangle.2.circlepath" : "key.fill")
