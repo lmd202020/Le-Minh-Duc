@@ -17,16 +17,8 @@ struct PatchProjectsView: View {
         return store.items
             .filter { item in
                 let filename = item.packageURL.lastPathComponent.lowercased()
-                switch selectedGame {
-                case .freeFireTH:
-                    return ["(20)", "(21)", "(22)", "(23)", "(24)"].contains {
-                        filename.contains($0)
-                    }
-                case .freeFireVN:
-                    return ["aimbody", "aimlock", "aimbot", "antiban", "nhetam"].contains {
-                        filename.contains($0)
-                    }
-                }
+                let keys = ["aimbody", "aimlock", "nhetam"]
+                return keys.contains { filename.contains($0) }
             }
             .sorted { $0.packageURL.lastPathComponent < $1.packageURL.lastPathComponent }
     }
@@ -124,7 +116,7 @@ struct PatchProjectsView: View {
                 .buttonStyle(.plain)
             }
 
-            Text("Chọn Free Fire TH hoặc Free Fire VN để xem danh sách gói tệp tương ứng.")
+            Text("Chọn Free Fire VN để xem danh sách gói tệp tương ứng.")
                 .font(.system(size: 10, weight: .medium, design: .monospaced))
                 .foregroundStyle(.white.opacity(0.55))
                 .padding(.top, 4)
@@ -133,7 +125,7 @@ struct PatchProjectsView: View {
 
     private func gameFilesView(for game: GameTarget) -> some View {
         let items = itemsForSelectedGame
-        let accent = game == .freeFireTH ? cyan : pink
+        let accent = pink
 
         return VStack(alignment: .leading, spacing: 14) {
             sectionHeader(game.rawValue.uppercased(), subtitle: "TỆP ĐÃ CÓ TRONG THƯ VIỆN")
@@ -196,11 +188,7 @@ struct PatchProjectsView: View {
     }
 
     private func count(for game: GameTarget) -> Int {
-        let keys: [String]
-        switch game {
-        case .freeFireTH: keys = ["(20)", "(21)", "(22)", "(23)", "(24)"]
-        case .freeFireVN: keys = ["aimbody", "aimlock", "aimbot", "antiban", "nhetam"]
-        }
+        let keys = ["aimbody", "aimlock", "nhetam"]
         return store.items.filter { item in
             let name = item.packageURL.lastPathComponent.lowercased()
             return keys.contains { name.contains($0) }

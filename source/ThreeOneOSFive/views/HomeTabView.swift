@@ -16,9 +16,6 @@ struct HomeTabView: View {
         string: "https://youtube.com/shorts/FlLGE-K1Gw4?si=7dEQScTkRz2vCEnD"
     )!
 
-    private let antibanURL = URL(
-        string: "https://www.mediafire.com/file/zx8en64ubd63wdz/OGIOS-antiban-certificate.mobileconfig/file"
-    )!
 
     private let timer = Timer.publish(
         every: 1,
@@ -504,14 +501,6 @@ struct HomeTabView: View {
                     icon: "play.rectangle.fill",
                     color: RobotTheme.neonCyan,
                     url: tutorialURL
-                )
-
-                utilityLink(
-                    title: "ANTIBAN",
-                    subtitle: "TẢI HỒ SƠ CÀI ĐẶT",
-                    icon: "shield.lefthalf.filled",
-                    color: RobotTheme.neonGreen,
-                    url: antibanURL
                 )
             }
         }

@@ -5,67 +5,21 @@ import Combine
 
 // MARK: - GAME TARGET
 enum GameTarget: String, CaseIterable, Identifiable {
-    case freeFireTH = "Free Fire TH"
     case freeFireVN = "Free Fire VN"
 
     var id: String { rawValue }
-
-    var imageURL: String {
-        switch self {
-        case .freeFireTH: return "https://cdn.upanhlaylink.com/i/Hpep960N.png"
-        case .freeFireVN: return "https://cdn.upanhlaylink.com/i/Hpep960N.png"
-        }
-    }
-
-    var bundleID: String {
-        switch self {
-        case .freeFireTH: return "com.dts.freefireth"
-        case .freeFireVN: return "com.garena.ffvn"
-        }
-    }
-
-    var urlScheme: String {
-        switch self {
-        case .freeFireTH: return "freefireth://"
-        case .freeFireVN: return "freefirevn://"
-        }
-    }
-
-    var fallbackSchemes: [String] {
-        switch self {
-        case .freeFireTH: return ["freefireth://"]
-        case .freeFireVN: return ["freefirevn://", "freefire://"]
-        }
-    }
-
-    var accentColor: Color {
-        switch self {
-        case .freeFireTH: return Color(red: 0.0, green: 0.9, blue: 1.0)
-        case .freeFireVN: return Color(red: 1.0, green: 0.2, blue: 0.4)
-        }
-    }
-
-    var subtitle: String {
-        switch self {
-        case .freeFireTH: return "GLOBAL_SERVER // ROOT"
-        case .freeFireVN: return "VIETNAM_SERVER // LOCAL"
-        }
-    }
-
-    var friendlyName: String {
-        switch self {
-        case .freeFireTH: return "Free Fire TH"
-        case .freeFireVN: return "Free Fire VN"
-        }
-    }
+    var imageURL: String { "https://cdn.upanhlaylink.com/i/Hpep960N.png" }
+    var bundleID: String { "com.garena.ffvn" }
+    var urlScheme: String { "freefirevn://" }
+    var fallbackSchemes: [String] { ["freefirevn://", "freefire://"] }
+    var accentColor: Color { Color(red: 1.0, green: 0.2, blue: 0.4) }
+    var subtitle: String { "VIETNAM_SERVER // LOCAL" }
+    var friendlyName: String { "Free Fire VN" }
 }
-
 // MARK: - PATCH CATEGORY
 enum PatchCategory: String, CaseIterable, Identifiable {
     case aimBody = "AimBody"
     case aimLock = "AimLock"
-    case aimBot  = "AimBot"
-    case antiban = "Antiban"
     case nheTam  = "Nhẹ Tâm"
     case other   = "Khác"
 
@@ -76,8 +30,6 @@ enum PatchCategory: String, CaseIterable, Identifiable {
         switch self {
         case .aimBody: return "figure.walk.motion"
         case .aimLock: return "scope"
-        case .aimBot:  return "target"
-        case .antiban: return "shield.checkerboard"
         case .nheTam:  return "battery.100.bolt"
         case .other:   return "shippingbox"
         }
@@ -87,8 +39,6 @@ enum PatchCategory: String, CaseIterable, Identifiable {
         switch self {
         case .aimBody: return Color(red: 0.6, green: 0.2, blue: 1.0)
         case .aimLock: return Color(red: 1.0, green: 0.8, blue: 0.0)
-        case .aimBot:  return Color(red: 1.0, green: 0.35, blue: 0.15)
-        case .antiban: return Color(red: 0.2, green: 1.0, blue: 0.4)
         case .nheTam:  return Color(red: 0.0, green: 0.9, blue: 1.0)
         case .other:   return Color(red: 0.6, green: 0.6, blue: 0.7)
         }
@@ -98,8 +48,6 @@ enum PatchCategory: String, CaseIterable, Identifiable {
         switch self {
         case .aimBody: return "HITBOX_TRACK: ACTIVE"
         case .aimLock: return "TARGET_LOCK: ENABLED"
-        case .aimBot:  return "AIM TRAINING: MODULE"
-        case .antiban: return "FIREWALL: STEALTH"
         case .nheTam:  return "OVERCLOCK_MEM: LOW"
         case .other:   return "UNCLASSIFIED FILES"
         }
@@ -180,15 +128,8 @@ struct PatchTabView: View {
         guard let game = selectedGame else { return [] }
         return sortedItems.filter { item in
             let name = item.packageURL.lastPathComponent.lowercased()
-            switch game {
-            case .freeFireTH:
-                return name.contains("(20)") || name.contains("(21)") ||
-                       name.contains("(22)") || name.contains("(23)") ||
-                       name.contains("(24)")
-            case .freeFireVN:
-                let keys = ["aimbody", "aimlock", "aimbot", "antiban", "nhetam"]
-                return keys.contains { name.contains($0) }
-            }
+            let keys = ["aimbody", "aimlock", "nhetam"]
+            return keys.contains { name.contains($0) }
         }
     }
 
@@ -607,22 +548,6 @@ struct PatchTabView: View {
         VStack(alignment: .leading, spacing: 14) {
             breadcrumbBar(game: game, category: category)
 
-            if category == .aimBot {
-                HStack(spacing: 8) {
-                    Image(systemName: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.yellow)
-                    Text("AimBot: bật/tắt bình thường. Trạng thái có thể chưa xác minh.")
-                        .font(RobotTheme.mono(9, weight: .bold))
-                        .foregroundStyle(.yellow)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(10)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color.yellow.opacity(0.08))
-                .clipShape(CutCornerShape(cut: 8))
-                .overlay(CutCornerShape(cut: 8).stroke(Color.yellow.opacity(0.3), lineWidth: 1))
-            }
-
             if filteredItems.isEmpty {
                 VStack(spacing: 10) {
                     Image(systemName: "tray")
@@ -775,40 +700,15 @@ struct PatchTabView: View {
     private func categorizeItem(_ item: PatchLibraryItem) -> PatchCategory {
         let name = item.packageURL.lastPathComponent.lowercased()
 
-        if selectedGame == .freeFireTH {
-            if let start = name.firstIndex(of: "("),
-               let end   = name.firstIndex(of: ")") {
-                let key = String(name[name.index(after: start)..<end])
-                switch key {
-                case "20": return .aimBody
-                case "21": return .aimLock
-                case "22": return .antiban
-                case "23": return .nheTam
-                case "24": return .aimBot
-                default:   break
-                }
-            }
-        }
-
         if name.contains("aimbody") { return .aimBody }
         if name.contains("aimlock") { return .aimLock }
-        if name.contains("aimbot")  { return .aimBot }
-        if name.contains("antiban") { return .antiban }
         if name.contains("nhetam")  { return .nheTam }
 
         return .other
     }
 
     private func launchGame(_ game: GameTarget) {
-        switch game {
-        case .freeFireTH:
-            guard let url = URL(string: "freefireth://") else { return }
-            UIApplication.shared.open(url, options: [:]) { success in
-                if !success { setStatus("LAUNCH FAILED", .error) }
-            }
-        case .freeFireVN:
-            attemptSchemes(game.fallbackSchemes, index: 0, game: game)
-        }
+        attemptSchemes(game.fallbackSchemes, index: 0, game: game)
     }
 
     private func attemptSchemes(_ schemes: [String], index: Int, game: GameTarget) {

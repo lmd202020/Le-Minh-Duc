@@ -344,7 +344,7 @@ struct AdminTabView: View {
             robotButton(
                 icon: "folder.fill",
                 title: "TỆP",
-                subtitle: "XEM TỆP FREE FIRE TH / VN",
+                subtitle: "XEM TỆP FREE FIRE VN",
                 color: AdminRobotTheme.cyan
             ) {
                 sheet = .projects
