@@ -9,13 +9,13 @@ struct MainTabView: View {
     @EnvironmentObject private var licenseManager: LicenseManager
     @State private var selectedTab: MainTab = .home
 
-    private let accent = Color(red: 0.22, green: 0.62, blue: 1.0)
-    private let page = Color(red: 0.018, green: 0.028, blue: 0.055)
+    private let accent = Color(red: 0.64, green: 0.43, blue: 1.0)
+    private let page = Color(red: 0.025, green: 0.022, blue: 0.038)
 
     var body: some View {
         ZStack(alignment: .top) {
             LinearGradient(
-                colors: [Color(red: 0.035, green: 0.075, blue: 0.15), page, Color.black],
+                colors: [Color(red: 0.12, green: 0.075, blue: 0.20), page, Color.black],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
@@ -59,7 +59,7 @@ struct MainTabView: View {
                 RoundedRectangle(cornerRadius: 15, style: .continuous)
                     .fill(
                         LinearGradient(
-                            colors: [accent, Color(red: 0.12, green: 0.34, blue: 0.78)],
+                            colors: [accent, Color(red: 0.34, green: 0.20, blue: 0.58)],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )
@@ -74,7 +74,7 @@ struct MainTabView: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
-                    Text("LE MINH DUC")
+                    Text("NEXORA")
                         .font(.system(size: 15, weight: .heavy, design: .rounded))
                         .tracking(1.1)
                         .foregroundStyle(.white)
@@ -88,7 +88,7 @@ struct MainTabView: View {
                         .background(accent.gradient, in: Capsule())
                 }
 
-                Text("OGIOS  •  \(selectedTab.subtitle)")
+                Text("NEXORA SYSTEMS  /  \(selectedTab.subtitle)")
                     .font(.system(size: 9, weight: .semibold, design: .rounded))
                     .tracking(0.8)
                     .foregroundStyle(Color.white.opacity(0.55))
@@ -136,7 +136,7 @@ struct MainTabView: View {
                             RoundedRectangle(cornerRadius: 15, style: .continuous)
                                 .fill(
                                     LinearGradient(
-                                        colors: [accent.opacity(0.32), accent.opacity(0.12)],
+                                        colors: [accent.opacity(0.38), accent.opacity(0.10)],
                                         startPoint: .topLeading,
                                         endPoint: .bottomTrailing
                                     )
@@ -155,7 +155,7 @@ struct MainTabView: View {
         .padding(7)
         .background {
             RoundedRectangle(cornerRadius: 21, style: .continuous)
-                .fill(Color(red: 0.035, green: 0.05, blue: 0.085).opacity(0.98))
+                .fill(Color(red: 0.055, green: 0.045, blue: 0.075).opacity(0.98))
                 .overlay {
                     RoundedRectangle(cornerRadius: 21, style: .continuous)
                         .stroke(Color.white.opacity(0.08), lineWidth: 1)

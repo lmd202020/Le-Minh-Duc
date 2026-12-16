@@ -30,17 +30,17 @@ struct HomeTabView: View {
 
     private enum RobotTheme {
 
-        // MINHDUC premium dark theme: deep navy, electric blue and restrained status colors.
-        static let bg = Color(red: 0.012, green: 0.022, blue: 0.045)
-        static let panel = Color(red: 0.045, green: 0.068, blue: 0.115)
-        static let border = Color(red: 0.20, green: 0.48, blue: 0.92).opacity(0.28)
+        // NEXORA Obsidian theme: graphite, violet and pearl accents.
+        static let bg = Color(red: 0.018, green: 0.016, blue: 0.030)
+        static let panel = Color(red: 0.065, green: 0.052, blue: 0.090)
+        static let border = Color(red: 0.58, green: 0.39, blue: 0.88).opacity(0.30)
 
-        static let neonCyan = Color(red: 0.27, green: 0.66, blue: 1.00)
+        static let neonCyan = Color(red: 0.68, green: 0.48, blue: 1.00)
         static let neonRed = Color(red: 1.00, green: 0.34, blue: 0.40)
         static let neonGreen = Color(red: 0.28, green: 0.84, blue: 0.66)
         static let neonYellow = Color(red: 0.55, green: 0.72, blue: 1.00)
 
-        static let textSub = Color(red: 0.68, green: 0.75, blue: 0.88).opacity(0.84)
+        static let textSub = Color(red: 0.80, green: 0.76, blue: 0.88).opacity(0.84)
 
         static func mono(
             _ size: CGFloat,

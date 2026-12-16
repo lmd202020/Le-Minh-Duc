@@ -180,7 +180,7 @@ struct AdminTabView: View {
                 }
             }
 
-            Text("ADMIN MINHDUC")
+            Text("NEXORA CONTROL")
                 .font(AdminRobotTheme.mono(18, weight: .black))
                 .tracking(1.5)
                 .foregroundStyle(.white)
@@ -439,7 +439,7 @@ struct AdminTabView: View {
                     }
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("LIÊN HỆ ADMIN MINHDUC")
+                    Text("LIÊN HỆ NEXORA CONTROL")
                         .font(AdminRobotTheme.mono(11, weight: .black))
                         .foregroundStyle(.white)
 
@@ -533,7 +533,7 @@ struct AdminTabView: View {
             Divider()
                 .overlay(AdminRobotTheme.yellow.opacity(0.2))
 
-            Text("DEVELOPED BY ADMIN MINHDUC")
+            Text("DEVELOPED BY NEXORA CONTROL")
                 .font(AdminRobotTheme.mono(10, weight: .black))
                 .foregroundStyle(.white.opacity(0.65))
 

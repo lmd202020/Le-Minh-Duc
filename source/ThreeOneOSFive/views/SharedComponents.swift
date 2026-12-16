@@ -431,7 +431,7 @@ struct NotificationSheet: View {
                 Section {
                     notificationRow(
                         icon: "crown.fill",
-                        title: "Chào mừng đến MINH DUC PRO",
+                        title: "Chào mừng đến NEXORA PREMIUM",
                         message: "Cảm ơn bạn đã sử dụng dịch vụ!",
                         time: "Vừa xong",
                         color: ProTheme.gold

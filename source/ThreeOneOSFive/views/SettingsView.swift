@@ -6,14 +6,14 @@ struct SettingsView: View {
     @EnvironmentObject private var appState: AppState
     @AppStorage(AppLanguage.storageKey) private var languageCode = AppLanguage.english.rawValue
 
-    private let blue = Color(red: 0.27, green: 0.66, blue: 1.0)
-    private let panel = Color(red: 0.045, green: 0.068, blue: 0.115)
+    private let blue = Color(red: 0.68, green: 0.48, blue: 1.0)
+    private let panel = Color(red: 0.065, green: 0.052, blue: 0.090)
 
     var body: some View {
         NavigationStack {
             ZStack {
                 LinearGradient(
-                    colors: [Color(red: 0.035, green: 0.075, blue: 0.15), Color(red: 0.012, green: 0.022, blue: 0.045), .black],
+                    colors: [Color(red: 0.12, green: 0.075, blue: 0.20), Color(red: 0.018, green: 0.016, blue: 0.030), .black],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 )
@@ -49,18 +49,18 @@ struct SettingsView: View {
         HStack(spacing: 14) {
             ZStack {
                 RoundedRectangle(cornerRadius: 17, style: .continuous)
-                    .fill(LinearGradient(colors: [blue, Color(red: 0.12, green: 0.34, blue: 0.78)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .fill(LinearGradient(colors: [blue, Color(red: 0.34, green: 0.20, blue: 0.58)], startPoint: .topLeading, endPoint: .bottomTrailing))
                     .frame(width: 58, height: 58)
-                Text("MD")
+                Text("NX")
                     .font(.system(size: 19, weight: .black, design: .rounded))
                     .foregroundStyle(.white)
             }
             VStack(alignment: .leading, spacing: 5) {
-                Text("LE MINH DUC")
+                Text("NEXORA")
                     .font(.system(size: 16, weight: .heavy, design: .rounded))
                     .tracking(0.8)
                     .foregroundStyle(.white)
-                Text("OGIOS  •  MINHDUC PREMIUM")
+                Text("NEXORA  •  PREMIUM SYSTEM")
                     .font(.system(size: 9, weight: .bold, design: .rounded))
                     .tracking(0.6)
                     .foregroundStyle(.white.opacity(0.55))
@@ -152,7 +152,7 @@ struct SettingsView: View {
                         .frame(width: 42, height: 42)
                         .background(blue.opacity(0.13), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Zalo Admin MinhDuc")
+                        Text("Zalo Support NEXORA")
                             .font(.system(size: 13, weight: .bold, design: .rounded))
                             .foregroundStyle(.white)
                         Text("0358648824")

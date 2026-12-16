@@ -21,6 +21,7 @@ enum PatchCategory: String, CaseIterable, Identifiable {
     case aimBody = "AimBody"
     case aimLock = "AimLock"
     case nheTam  = "Nhẹ Tâm"
+    case weaponLocation = "ĐỊNH VỊ SÚNG"
     case other   = "Khác"
 
     var id: String { rawValue }
@@ -31,6 +32,7 @@ enum PatchCategory: String, CaseIterable, Identifiable {
         case .aimBody: return "figure.walk.motion"
         case .aimLock: return "scope"
         case .nheTam:  return "battery.100.bolt"
+        case .weaponLocation: return "scope"
         case .other:   return "shippingbox"
         }
     }
@@ -40,6 +42,7 @@ enum PatchCategory: String, CaseIterable, Identifiable {
         case .aimBody: return Color(red: 0.6, green: 0.2, blue: 1.0)
         case .aimLock: return Color(red: 1.0, green: 0.8, blue: 0.0)
         case .nheTam:  return Color(red: 0.0, green: 0.9, blue: 1.0)
+        case .weaponLocation: return Color(red: 0.78, green: 0.62, blue: 1.0)
         case .other:   return Color(red: 0.6, green: 0.6, blue: 0.7)
         }
     }
@@ -49,6 +52,7 @@ enum PatchCategory: String, CaseIterable, Identifiable {
         case .aimBody: return "HITBOX_TRACK: ACTIVE"
         case .aimLock: return "TARGET_LOCK: ENABLED"
         case .nheTam:  return "OVERCLOCK_MEM: LOW"
+        case .weaponLocation: return "WEAPON LOCATION PACKAGE"
         case .other:   return "UNCLASSIFIED FILES"
         }
     }
@@ -56,14 +60,14 @@ enum PatchCategory: String, CaseIterable, Identifiable {
 
 // MARK: - THEME
 private enum RobotTheme {
-    static let bg        = Color(red: 0.012, green: 0.022, blue: 0.045)
-    static let panel     = Color(red: 0.045, green: 0.068, blue: 0.115)
-    static let panelHi   = Color(red: 0.075, green: 0.105, blue: 0.17)
-    static let border    = Color(red: 0.20, green: 0.48, blue: 0.92).opacity(0.30)
-    static let neonCyan  = Color(red: 0.27, green: 0.66, blue: 1.00)
+    static let bg        = Color(red: 0.018, green: 0.016, blue: 0.030)
+    static let panel     = Color(red: 0.065, green: 0.052, blue: 0.090)
+    static let panelHi   = Color(red: 0.105, green: 0.080, blue: 0.145)
+    static let border    = Color(red: 0.58, green: 0.39, blue: 0.88).opacity(0.32)
+    static let neonCyan  = Color(red: 0.68, green: 0.48, blue: 1.00)
     static let neonRed   = Color(red: 1.0, green: 0.34, blue: 0.40)
     static let neonGreen = Color(red: 0.28, green: 0.84, blue: 0.66)
-    static let textSub   = Color(red: 0.68, green: 0.75, blue: 0.88).opacity(0.78)
+    static let textSub   = Color(red: 0.80, green: 0.76, blue: 0.88).opacity(0.78)
 
     static func mono(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
         .system(size: size, weight: weight, design: .rounded)
@@ -128,7 +132,7 @@ struct PatchTabView: View {
         guard let game = selectedGame else { return [] }
         return sortedItems.filter { item in
             let name = item.packageURL.lastPathComponent.lowercased()
-            let keys = ["aimbody", "aimlock", "nhetam"]
+            let keys = ["aimbody", "aimlock", "nhetam", "dinhvi"]
             return keys.contains { name.contains($0) }
         }
     }
@@ -292,7 +296,7 @@ struct PatchTabView: View {
                         .frame(maxWidth: .infinity)
                         .frame(height: 52)
                         .background(accent)
-                        .clipShape(CutCornerShape(cut: 10))
+                        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                         .shadow(color: accent.opacity(0.4), radius: 10)
                         .contentShape(Rectangle())
                     }
@@ -306,7 +310,7 @@ struct PatchTabView: View {
                             .foregroundStyle(RobotTheme.neonRed)
                             .frame(width: 52, height: 52)
                             .background(RobotTheme.neonRed.opacity(0.15))
-                            .clipShape(CutCornerShape(cut: 10))
+                            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                             .overlay(
                                 CutCornerShape(cut: 10)
                                     .stroke(RobotTheme.neonRed, lineWidth: 1)
@@ -348,7 +352,7 @@ struct PatchTabView: View {
         .frame(maxWidth: .infinity)
         .frame(height: 52)
         .background(RobotTheme.panel)
-        .clipShape(CutCornerShape(cut: 10))
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(
             CutCornerShape(cut: 10).stroke(RobotTheme.border, lineWidth: 1)
         )
@@ -412,7 +416,7 @@ struct PatchTabView: View {
                 }
             }
             .frame(width: 72, height: 72)
-            .clipShape(CutCornerShape(cut: 12))
+            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
             .overlay(
                 CutCornerShape(cut: 12)
                     .stroke(game.accentColor, lineWidth: isSelected ? 3 : 2)
@@ -532,7 +536,7 @@ struct PatchTabView: View {
         .padding(16)
         .frame(minHeight: 140)
         .background(isActive ? category.color.opacity(0.08) : RobotTheme.panel)
-        .clipShape(CutCornerShape(cut: 12))
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay(
             CutCornerShape(cut: 12)
                 .stroke(
@@ -564,7 +568,7 @@ struct PatchTabView: View {
                 .frame(maxWidth: .infinity)
                 .padding(30)
                 .background(RobotTheme.panel)
-                .clipShape(CutCornerShape(cut: 10))
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
             } else {
                 LazyVGrid(
                     columns: [GridItem(.flexible(), spacing: 12),
@@ -628,7 +632,7 @@ struct PatchTabView: View {
             .padding(14)
             .frame(minHeight: 110)
             .background(enabled ? category.color.opacity(0.08) : RobotTheme.panel)
-            .clipShape(CutCornerShape(cut: 10))
+            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
             .overlay(
                 CutCornerShape(cut: 10)
                     .stroke(
@@ -703,6 +707,7 @@ struct PatchTabView: View {
         if name.contains("aimbody") { return .aimBody }
         if name.contains("aimlock") { return .aimLock }
         if name.contains("nhetam")  { return .nheTam }
+        if name.contains("dinhvi")  { return .weaponLocation }
 
         return .other
     }
