@@ -71,20 +71,10 @@
 		3105K200 /* LicenseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105K100; };
 		3105K201 /* LicenseActivationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105K101; };
 		3105A211 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3105A031; };
-		
-		/* --- FREE FIRE TH PATCH FILES --- */
-		3105P230 /* OGIOS File (20).3105 in Resources */ = {isa = PBXBuildFile; fileRef = 3105P130; };
-		3105P231 /* OGIOS File (21).3105 in Resources */ = {isa = PBXBuildFile; fileRef = 3105P131; };
-		3105P232 /* OGIOS File (22).3105 in Resources */ = {isa = PBXBuildFile; fileRef = 3105P132; };
-		3105P233 /* OGIOS File (23).3105 in Resources */ = {isa = PBXBuildFile; fileRef = 3105P133; };
-		3105P238 /* OGIOS File (24).3105 in Resources */ = {isa = PBXBuildFile; fileRef = 3105P138; };
-		
 		/* --- FREE FIRE VN PATCH FILES --- */
 		3105P234 /* OGIOS File (aimbody).3105 in Resources */ = {isa = PBXBuildFile; fileRef = 3105P134; };
 		3105P235 /* OGIOS File (aimlock).3105 in Resources */ = {isa = PBXBuildFile; fileRef = 3105P135; };
-		3105P236 /* OGIOS File (antiban).3105 in Resources */ = {isa = PBXBuildFile; fileRef = 3105P136; };
 		3105P237 /* OGIOS File (nhetam).3105 in Resources */ = {isa = PBXBuildFile; fileRef = 3105P137; };
-		3105P239 /* OGIOS File (aimbot).3105 in Resources */ = {isa = PBXBuildFile; fileRef = 3105P139; };
 
 		3105N200 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105N100; };
 		3105N201 /* HomeTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105N101; };
@@ -94,9 +84,6 @@
 		3105O200 /* PatchUpdateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105O100; };
 		3105O201 /* PatchUpdateSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105O101; };
 		
-		/* --- FILE CẤU HÌNH ANTIBAN MẶC ĐỊNH --- */
-		3105R200 /* antiban.crt in Resources */ = {isa = PBXBuildFile; fileRef = 3105R100; };
-		3105R301 /* OGIOS-antiban.mobileconfig in Resources */ = {isa = PBXBuildFile; fileRef = 3105R300; };
 		3105B223 /* PatchManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105B124; };
 /* End PBXBuildFile section */
 
@@ -183,20 +170,10 @@
 		3105A122 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/Localizable.strings; sourceTree = "<group>"; };
 		3105A123 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		3105B123 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
-		
-		/* --- FREE FIRE TH PATCH FILES --- */
-		3105P130 /* OGIOS File (20).3105 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ThreeOneOSFive/Patches/OGIOS File (20).3105"; sourceTree = "<group>"; };
-		3105P131 /* OGIOS File (21).3105 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ThreeOneOSFive/Patches/OGIOS File (21).3105"; sourceTree = "<group>"; };
-		3105P132 /* OGIOS File (22).3105 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ThreeOneOSFive/Patches/OGIOS File (22).3105"; sourceTree = "<group>"; };
-		3105P133 /* OGIOS File (23).3105 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ThreeOneOSFive/Patches/OGIOS File (23).3105"; sourceTree = "<group>"; };
-		3105P138 /* OGIOS File (24).3105 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ThreeOneOSFive/Patches/OGIOS File (24).3105"; sourceTree = "<group>"; };
-		
 		/* --- FREE FIRE VN PATCH FILES --- */
 		3105P134 /* OGIOS File (aimbody).3105 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ThreeOneOSFive/Patches/OGIOS File (aimbody).3105"; sourceTree = "<group>"; };
 		3105P135 /* OGIOS File (aimlock).3105 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ThreeOneOSFive/Patches/OGIOS File (aimlock).3105"; sourceTree = "<group>"; };
-		3105P136 /* OGIOS File (antiban).3105 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ThreeOneOSFive/Patches/OGIOS File (antiban).3105"; sourceTree = "<group>"; };
 		3105P137 /* OGIOS File (nhetam).3105 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ThreeOneOSFive/Patches/OGIOS File (nhetam).3105"; sourceTree = "<group>"; };
-		3105P139 /* OGIOS File (aimbot).3105 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ThreeOneOSFive/Patches/OGIOS File (aimbot).3105"; sourceTree = "<group>"; };
 
 		3105N100 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		3105N101 /* HomeTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTabView.swift; sourceTree = "<group>"; };
@@ -206,9 +183,6 @@
 		3105O100 /* PatchUpdateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatchUpdateManager.swift; sourceTree = "<group>"; };
 		3105O101 /* PatchUpdateSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatchUpdateSheet.swift; sourceTree = "<group>"; };
 		
-		/* --- FILE CẤU HÌNH ANTIBAN MẶC ĐỊNH --- */
-		3105R100 /* antiban.crt */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ThreeOneOSFive/antiban.crt"; sourceTree = SOURCE_ROOT; };
-        3105R300 /* OGIOS-antiban.mobileconfig */ = {isa = PBXFileReference; lastKnownFileType = text; path = "ThreeOneOSFive/OGIOS-antiban.mobileconfig"; sourceTree = SOURCE_ROOT; };
 		3105B124 /* PatchManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../PatchManager.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -245,8 +219,6 @@
 				3105A406 /* kexploit */,
 				3105A120 /* Localizable.strings */,
 				3105A031 /* Assets.xcassets */,
-				3105R100 /* antiban.crt */,
-				3105R300 /* OGIOS-antiban.mobileconfig */,
 			);
 			path = ThreeOneOSFive;
 			sourceTree = "<group>";
@@ -430,11 +402,6 @@
 			files = (
 				3105A211,
 				3105A228,
-				3105P230,
-				3105P231,
-				3105P232,
-				3105P233,
-				3105P238,
 				3105P234,
 				3105P235,
 				3105P236,
