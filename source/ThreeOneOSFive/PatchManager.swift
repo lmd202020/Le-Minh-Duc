@@ -21,8 +21,6 @@ final class PatchManager {
     }
 
     /// Returns bundled package filenames matching the selected UI category.
-    /// For Free Fire TH, the project only identifies file (24) as AimBot;
-    /// the other numbered packages have no category metadata available here.
     func getFilesInCategory(_ category: PatchCategory, game: GameTarget) -> [String] {
         let names: [String]
         lock.lock()
@@ -33,8 +31,6 @@ final class PatchManager {
         switch category {
         case .aimBody: aliases = ["aimbody", "aim-body"]
         case .aimLock: aliases = ["aimlock", "aim-lock"]
-        case .aimBot:  aliases = ["aimbot", "aim-bot"]
-        case .antiban: aliases = ["antiban", "anti-ban"]
         case .nheTam:  aliases = ["nhetam", "nhe-tam", "nhẹ tâm"]
         case .other:   aliases = []
         }
@@ -48,25 +44,17 @@ final class PatchManager {
                 switch game {
                 case .freeFireVN:
                     let knownAliases = ["aimbody", "aim-body", "aimlock", "aim-lock",
-                                        "aimbot", "aim-bot", "antiban", "anti-ban",
                                         "nhetam", "nhe-tam", "nhẹ tâm"]
                     return !knownAliases.contains {
                         lower.contains($0.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current))
                     }
-                case .freeFireTH:
-                    let knownTHFiles = (20...24).map { "ogios file (\($0))" }
-                    return !knownTHFiles.contains { lower.contains($0) }
+
                 }
             }
 
             switch game {
             case .freeFireVN:
                 return aliases.contains { lower.contains($0.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)) }
-            case .freeFireTH:
-                if category == .aimBot {
-                    return lower.contains("ogios file (24)")
-                }
-                return false
             }
         }.map { ($0 as NSString).lastPathComponent }.sorted()
     }
