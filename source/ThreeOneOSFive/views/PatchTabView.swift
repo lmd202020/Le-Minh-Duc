@@ -32,7 +32,7 @@ enum PatchCategory: String, CaseIterable, Identifiable {
         case .aimBody: return "figure.walk.motion"
         case .aimLock: return "scope"
         case .nheTam:  return "battery.100.bolt"
-        case .weaponLocation: return "scope"
+        case .weaponLocation: return "location.north.circle.fill"
         case .other:   return "shippingbox"
         }
     }
@@ -42,7 +42,7 @@ enum PatchCategory: String, CaseIterable, Identifiable {
         case .aimBody: return Color(red: 0.6, green: 0.2, blue: 1.0)
         case .aimLock: return Color(red: 1.0, green: 0.8, blue: 0.0)
         case .nheTam:  return Color(red: 0.0, green: 0.9, blue: 1.0)
-        case .weaponLocation: return Color(red: 0.78, green: 0.62, blue: 1.0)
+        case .weaponLocation: return Color(red: 0.20, green: 0.92, blue: 0.82)
         case .other:   return Color(red: 0.6, green: 0.6, blue: 0.7)
         }
     }
@@ -226,11 +226,11 @@ struct PatchTabView: View {
                         Image(systemName: "cpu").foregroundStyle(accent)
                     }
 
-                    Text("PATCH CONTROL // AI")
+                    Text("NEXORA // ROBOTIC PATCH CORE")
                         .font(RobotTheme.mono(16, weight: .black))
                         .foregroundStyle(.white)
                 }
-                Text("SYS.ONLINE :: \(selectedGame?.subtitle ?? "SELECT MODULE")")
+                Text("NEURAL INTERFACE  /  \(selectedGame?.subtitle ?? "AWAITING TARGET")")
                     .font(RobotTheme.mono(10, weight: .bold))
                     .foregroundStyle(RobotTheme.textSub)
             }
@@ -457,20 +457,62 @@ struct PatchTabView: View {
 
     // MARK: - CATEGORY SELECTION
     private func categorySelectionModule(for game: GameTarget) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             breadcrumbBar(game: game, category: nil)
 
-            LazyVGrid(
-                columns: [GridItem(.flexible(), spacing: 12),
-                          GridItem(.flexible(), spacing: 12)],
-                spacing: 12
-            ) {
-                ForEach(categoriesForGame(game)) { category in
+            HStack(spacing: 12) {
+                ZStack {
+                    Circle()
+                        .stroke(RobotTheme.neonCyan.opacity(0.22), lineWidth: 1)
+                        .frame(width: 54, height: 54)
+                    Circle()
+                        .stroke(RobotTheme.neonCyan.opacity(0.55), lineWidth: 1)
+                        .frame(width: 40, height: 40)
+                    Image(systemName: "cpu.fill")
+                        .font(.system(size: 19, weight: .semibold))
+                        .foregroundStyle(RobotTheme.neonCyan)
+                }
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("NEURAL MODULE MATRIX")
+                        .font(RobotTheme.mono(12, weight: .black))
+                        .tracking(1.0)
+                        .foregroundStyle(.white)
+                    Text("SELECT A SYSTEM TO CONFIGURE")
+                        .font(RobotTheme.mono(9, weight: .medium))
+                        .tracking(0.7)
+                        .foregroundStyle(RobotTheme.textSub)
+                }
+                Spacer(minLength: 4)
+                VStack(alignment: .trailing, spacing: 3) {
+                    Text(String(format: "%02d", categoriesForGame(game).count))
+                        .font(RobotTheme.mono(22, weight: .black))
+                        .foregroundStyle(RobotTheme.neonCyan)
+                    Text("MODULES")
+                        .font(RobotTheme.mono(8, weight: .bold))
+                        .foregroundStyle(RobotTheme.textSub)
+                }
+            }
+            .padding(14)
+            .background(
+                LinearGradient(
+                    colors: [RobotTheme.panelHi.opacity(0.95), RobotTheme.panel.opacity(0.78)],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
+            .clipShape(CutCornerShape(cut: 13))
+            .overlay(CutCornerShape(cut: 13).stroke(RobotTheme.neonCyan.opacity(0.28), lineWidth: 1))
+
+            VStack(spacing: 10) {
+                ForEach(Array(categoriesForGame(game).enumerated()), id: \.element.id) { index, category in
                     Button {
-                        withAnimation(.snappy) { selectedCategory = category }
+                        withAnimation(.spring(response: 0.34, dampingFraction: 0.82)) {
+                            selectedCategory = category
+                        }
                         haptic(.success)
                     } label: {
-                        robotCategoryCard(category, game: game)
+                        robotCategoryCard(category, game: game, index: index + 1)
                     }
                     .buttonStyle(RobotButtonStyle())
                 }
@@ -493,57 +535,98 @@ struct PatchTabView: View {
         return result
     }
 
-    private func robotCategoryCard(_ category: PatchCategory, game: GameTarget) -> some View {
+    private func robotCategoryCard(_ category: PatchCategory, game: GameTarget, index: Int) -> some View {
         let count = filteredItemsForGame.filter { categorizeItem($0) == category }.count
         let isActive = filteredItemsForGame.contains {
             categorizeItem($0) == category &&
             (patchStates[$0.packageURL.lastPathComponent] ?? false)
         }
 
-        return VStack(alignment: .leading, spacing: 14) {
-            HStack {
+        return HStack(spacing: 14) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 15, style: .continuous)
+                    .fill(category.color.opacity(0.12))
+                    .frame(width: 58, height: 58)
+                RoundedRectangle(cornerRadius: 15, style: .continuous)
+                    .stroke(category.color.opacity(0.42), lineWidth: 1)
+                    .frame(width: 58, height: 58)
                 Image(systemName: category.icon)
-                    .font(.system(size: 26, weight: .bold))
+                    .font(.system(size: 25, weight: .semibold))
                     .foregroundStyle(category.color)
-                Spacer()
-                if isActive {
-                    Circle().fill(RobotTheme.neonGreen)
-                        .frame(width: 10, height: 10)
-                        .shadow(color: RobotTheme.neonGreen, radius: 4)
-                }
+                    .shadow(color: category.color.opacity(0.45), radius: 8)
             }
 
             VStack(alignment: .leading, spacing: 5) {
-                Text(category.displayName)
-                    .font(RobotTheme.mono(15, weight: .black))
-                    .foregroundStyle(.white)
+                HStack(spacing: 7) {
+                    Text(String(format: "0%02d", index))
+                        .font(RobotTheme.mono(9, weight: .black))
+                        .foregroundStyle(category.color)
+                    Text(category.displayName)
+                        .font(RobotTheme.mono(14, weight: .black))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.82)
+                }
+
                 Text(category.description)
-                    .font(RobotTheme.mono(9))
+                    .font(RobotTheme.mono(9, weight: .medium))
                     .foregroundStyle(RobotTheme.textSub)
                     .lineLimit(1)
+
+                HStack(spacing: 6) {
+                    Circle()
+                        .fill(isActive ? RobotTheme.neonGreen : RobotTheme.textSub.opacity(0.55))
+                        .frame(width: 5, height: 5)
+                    Text(isActive ? "SYSTEM ENGAGED" : "STANDBY")
+                        .font(RobotTheme.mono(8, weight: .bold))
+                        .tracking(0.7)
+                        .foregroundStyle(isActive ? RobotTheme.neonGreen : RobotTheme.textSub)
+                }
             }
 
-            HStack {
-                Text("\(count) FILES")
-                    .font(RobotTheme.mono(11, weight: .bold))
-                    .foregroundStyle(count > 0 ? category.color : RobotTheme.textSub)
-                Spacer()
+            Spacer(minLength: 2)
+
+            VStack(alignment: .trailing, spacing: 8) {
+                Text(String(format: "%02d", count))
+                    .font(RobotTheme.mono(18, weight: .black))
+                    .foregroundStyle(category.color)
+                Text("FILES")
+                    .font(RobotTheme.mono(8, weight: .bold))
+                    .foregroundStyle(RobotTheme.textSub)
                 Image(systemName: "arrow.up.right")
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(category.color.opacity(0.7))
+                    .font(.system(size: 12, weight: .black))
+                    .foregroundStyle(category.color)
             }
         }
-        .padding(16)
-        .frame(minHeight: 140)
-        .background(isActive ? category.color.opacity(0.08) : RobotTheme.panel)
-        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .overlay(
+        .padding(.horizontal, 14)
+        .padding(.vertical, 13)
+        .frame(maxWidth: .infinity, minHeight: 88)
+        .background(
+            LinearGradient(
+                colors: [
+                    isActive ? category.color.opacity(0.13) : RobotTheme.panelHi.opacity(0.88),
+                    RobotTheme.panel.opacity(0.96)
+                ],
+                startPoint: .leading,
+                endPoint: .trailing
+            )
+        )
+        .clipShape(CutCornerShape(cut: 12))
+        .overlay {
             CutCornerShape(cut: 12)
                 .stroke(
-                    isActive ? category.color.opacity(0.7) : category.color.opacity(0.3),
-                    lineWidth: isActive ? 2 : 1
+                    isActive ? category.color.opacity(0.72) : category.color.opacity(0.30),
+                    lineWidth: isActive ? 1.6 : 1
                 )
-        )
+        }
+        .overlay(alignment: .leading) {
+            RoundedRectangle(cornerRadius: 2)
+                .fill(category.color)
+                .frame(width: 3, height: 42)
+                .padding(.leading, 1)
+                .shadow(color: category.color.opacity(0.7), radius: 6)
+        }
+        .shadow(color: category.color.opacity(isActive ? 0.16 : 0.045), radius: 12, x: 0, y: 5)
         .contentShape(Rectangle())
     }
 
