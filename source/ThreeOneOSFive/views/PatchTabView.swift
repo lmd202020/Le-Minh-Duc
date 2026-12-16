@@ -56,17 +56,17 @@ enum PatchCategory: String, CaseIterable, Identifiable {
 
 // MARK: - THEME
 private enum RobotTheme {
-    static let bg        = Color(red: 0.02, green: 0.03, blue: 0.04)
-    static let panel     = Color(red: 0.05, green: 0.07, blue: 0.09)
-    static let panelHi   = Color(red: 0.08, green: 0.11, blue: 0.14)
-    static let border    = Color(red: 0.0, green: 0.9, blue: 1.0).opacity(0.25)
-    static let neonCyan  = Color(red: 0.0, green: 0.9, blue: 1.0)
-    static let neonRed   = Color(red: 1.0, green: 0.2, blue: 0.4)
-    static let neonGreen = Color(red: 0.2, green: 1.0, blue: 0.4)
-    static let textSub   = Color(red: 0.0, green: 0.9, blue: 1.0).opacity(0.6)
+    static let bg        = Color(red: 0.012, green: 0.022, blue: 0.045)
+    static let panel     = Color(red: 0.045, green: 0.068, blue: 0.115)
+    static let panelHi   = Color(red: 0.075, green: 0.105, blue: 0.17)
+    static let border    = Color(red: 0.20, green: 0.48, blue: 0.92).opacity(0.30)
+    static let neonCyan  = Color(red: 0.27, green: 0.66, blue: 1.00)
+    static let neonRed   = Color(red: 1.0, green: 0.34, blue: 0.40)
+    static let neonGreen = Color(red: 0.28, green: 0.84, blue: 0.66)
+    static let textSub   = Color(red: 0.68, green: 0.75, blue: 0.88).opacity(0.78)
 
     static func mono(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
-        .system(size: size, weight: weight, design: .monospaced)
+        .system(size: size, weight: weight, design: .rounded)
     }
 }
 

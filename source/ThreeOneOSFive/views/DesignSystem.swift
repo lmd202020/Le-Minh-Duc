@@ -2,11 +2,11 @@ import SwiftUI
 
 enum AppTheme {
     // Dark red, white and black palette shared by every primary screen.
-    static let accent = Color(red: 0.58, green: 0.015, blue: 0.025)
-    static let secondaryAccent = Color.white
-    static let pageBackground = Color.black
-    static let consoleBackground = Color(red: 0.035, green: 0.008, blue: 0.010)
-    static let referenceCard = Color(red: 0.16, green: 0.012, blue: 0.018).opacity(0.78)
+    static let accent = Color(red: 0.27, green: 0.66, blue: 1.00)
+    static let secondaryAccent = Color(red: 0.72, green: 0.83, blue: 1.00)
+    static let pageBackground = Color(red: 0.012, green: 0.022, blue: 0.045)
+    static let consoleBackground = Color(red: 0.025, green: 0.045, blue: 0.085)
+    static let referenceCard = Color(red: 0.045, green: 0.068, blue: 0.115).opacity(0.92)
     static let pageInset: CGFloat = 16
     static let rowIconSize: CGFloat = 17
     static let rowIconFrame: CGFloat = 28

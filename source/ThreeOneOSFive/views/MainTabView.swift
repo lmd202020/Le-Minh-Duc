@@ -9,13 +9,17 @@ struct MainTabView: View {
     @EnvironmentObject private var licenseManager: LicenseManager
     @State private var selectedTab: MainTab = .home
 
-    var body: some View {
-        ZStack(alignment: .top) { // ⚡ Đổi thành .top để Banner trượt từ trên xuống
-            AnimatedHyperBackdrop()
-                .ignoresSafeArea()
+    private let accent = Color(red: 0.22, green: 0.62, blue: 1.0)
+    private let page = Color(red: 0.018, green: 0.028, blue: 0.055)
 
-            ParticleField()
-                .ignoresSafeArea()
+    var body: some View {
+        ZStack(alignment: .top) {
+            LinearGradient(
+                colors: [Color(red: 0.035, green: 0.075, blue: 0.15), page, Color.black],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 appHeader
@@ -31,130 +35,136 @@ struct MainTabView: View {
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .id(selectedTab)
+                .transition(.opacity)
 
                 tabBar
             }
-            
-            // ⚡ BANNER THÔNG BÁO TỪ XA
+
             if let ann = licenseManager.announcement {
                 AnnouncementBanner(announcement: ann)
-                    .padding(.top, 50) // Đẩy xuống dưới Header
-                    .zIndex(100)       // Luôn nổi lên trên cùng
+                    .padding(.top, 58)
+                    .zIndex(100)
                     .transition(.move(edge: .top).combined(with: .opacity))
             }
         }
         .preferredColorScheme(.dark)
-        .animation(.easeInOut, value: licenseManager.announcement != nil)
+        .animation(.easeInOut(duration: 0.22), value: selectedTab)
+        .animation(.easeInOut(duration: 0.22), value: licenseManager.announcement != nil)
     }
 
     private var appHeader: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 12) {
             ZStack {
-                Circle()
-                    .fill(ProTheme.goldGradient)
-                    .frame(width: 44, height: 44)
-                    .blur(radius: 10)
-                    .opacity(0.6)
-
-                Circle()
-                    .stroke(ProTheme.goldGradient, lineWidth: 1.5)
-                    .frame(width: 40, height: 40)
-
-                Circle()
-                    .fill(Color.black)
-                    .frame(width: 36, height: 36)
-
-                Image(systemName: "crown.fill")
-                    .font(.system(size: 16, weight: .black))
-                    .foregroundStyle(ProTheme.goldGradient)
-                    .offset(y: -2)
+                RoundedRectangle(cornerRadius: 15, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: [accent, Color(red: 0.12, green: 0.34, blue: 0.78)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: 43, height: 43)
+                    .shadow(color: accent.opacity(0.28), radius: 12, y: 5)
 
                 Image(systemName: "bolt.fill")
-                    .font(.system(size: 9, weight: .black))
-                    .foregroundStyle(ProTheme.primaryGradient)
-                    .offset(y: 7)
+                    .font(.system(size: 19, weight: .black))
+                    .foregroundStyle(.white)
             }
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
-                    Text("MINH DUC & HOANG ANH")
-                        .font(.system(size: 16, weight: .black, design: .rounded))
-                        .tracking(1.5)
-                        .foregroundStyle(ProTheme.titleGradient)
+                    Text("LE MINH DUC")
+                        .font(.system(size: 15, weight: .heavy, design: .rounded))
+                        .tracking(1.1)
+                        .foregroundStyle(.white)
 
                     Text("PRO")
-                        .font(.system(size: 7, weight: .black, design: .rounded))
-                        .tracking(0.8)
-                        .foregroundStyle(.black)
-                        .padding(.horizontal, 5)
-                        .padding(.vertical, 2)
-                        .background(Capsule().fill(ProTheme.goldGradient))
+                        .font(.system(size: 8, weight: .black, design: .rounded))
+                        .tracking(0.7)
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background(accent.gradient, in: Capsule())
                 }
 
-                Text(selectedTab.subtitle)
-                    .font(.system(size: 8, weight: .black, design: .rounded))
-                    .tracking(1.2)
-                    .foregroundStyle(ProTheme.primaryGradient)
+                Text("OGIOS  •  \(selectedTab.subtitle)")
+                    .font(.system(size: 9, weight: .semibold, design: .rounded))
+                    .tracking(0.8)
+                    .foregroundStyle(Color.white.opacity(0.55))
+                    .lineLimit(1)
             }
 
-            Spacer()
-
+            Spacer(minLength: 8)
             NotificationBellButton()
         }
         .padding(.horizontal, 18)
-        .padding(.top, 8)
+        .padding(.top, 9)
         .padding(.bottom, 12)
+        .background {
+            page.opacity(0.88)
+                .overlay(alignment: .bottom) {
+                    Rectangle()
+                        .fill(Color.white.opacity(0.07))
+                        .frame(height: 1)
+                }
+        }
     }
 
     private var tabBar: some View {
-        HStack(spacing: 0) {
+        HStack(spacing: 7) {
             ForEach(MainTab.allCases) { tab in
+                let isSelected = selectedTab == tab
                 Button {
                     withAnimation(.easeInOut(duration: 0.2)) {
                         selectedTab = tab
                     }
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 } label: {
-                    VStack(spacing: 5) {
-                        ZStack {
-                            if selectedTab == tab {
-                                Circle()
-                                    .fill(ProTheme.gold.opacity(0.15))
-                                    .frame(width: 38, height: 38)
-                                    .blur(radius: 8)
-
-                                Circle()
-                                    .fill(ProTheme.gold.opacity(0.2))
-                                    .frame(width: 32, height: 32)
-                            }
-
-                            Image(systemName: selectedTab == tab ? tab.iconFilled : tab.icon)
-                                .font(.system(size: 18, weight: .semibold))
-                                .foregroundStyle(selectedTab == tab ? ProTheme.gold : .white.opacity(0.5))
-                        }
-
+                    HStack(spacing: 8) {
+                        Image(systemName: isSelected ? tab.iconFilled : tab.icon)
+                            .font(.system(size: 16, weight: .semibold))
                         Text(tab.title)
-                            .font(.system(size: 9, weight: .black, design: .rounded))
-                            .tracking(1)
-                            .foregroundStyle(selectedTab == tab ? ProTheme.gold : .white.opacity(0.45))
+                            .font(.system(size: 10, weight: .bold, design: .rounded))
+                            .tracking(0.7)
                     }
+                    .foregroundStyle(isSelected ? .white : Color.white.opacity(0.48))
                     .frame(maxWidth: .infinity)
-                    .frame(height: 64)
+                    .frame(height: 48)
+                    .background {
+                        if isSelected {
+                            RoundedRectangle(cornerRadius: 15, style: .continuous)
+                                .fill(
+                                    LinearGradient(
+                                        colors: [accent.opacity(0.32), accent.opacity(0.12)],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    )
+                                )
+                                .overlay {
+                                    RoundedRectangle(cornerRadius: 15, style: .continuous)
+                                        .stroke(accent.opacity(0.45), lineWidth: 1)
+                                }
+                        }
+                    }
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.bottom, 4)
-        .background(
-            Color.black.opacity(0.75)
-                .overlay(alignment: .top) {
-                    Rectangle()
-                        .fill(ProTheme.gold.opacity(0.3))
-                        .frame(height: 1)
+        .padding(7)
+        .background {
+            RoundedRectangle(cornerRadius: 21, style: .continuous)
+                .fill(Color(red: 0.035, green: 0.05, blue: 0.085).opacity(0.98))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 21, style: .continuous)
+                        .stroke(Color.white.opacity(0.08), lineWidth: 1)
                 }
-        )
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 9)
+        .padding(.bottom, 5)
+        .background(page.opacity(0.96))
     }
 }
 

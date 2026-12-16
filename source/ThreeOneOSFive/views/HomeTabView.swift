@@ -16,6 +16,9 @@ struct HomeTabView: View {
         string: "https://youtube.com/shorts/FlLGE-K1Gw4?si=7dEQScTkRz2vCEnD"
     )!
 
+    private let antibanURL = URL(
+        string: "https://www.mediafire.com/file/zx8en64ubd63wdz/OGIOS-antiban-certificate.mobileconfig/file"
+    )!
 
     private let timer = Timer.publish(
         every: 1,
@@ -27,16 +30,17 @@ struct HomeTabView: View {
 
     private enum RobotTheme {
 
-        static let bg = Color(red: 0.02, green: 0.03, blue: 0.04)
-        static let panel = Color(red: 0.05, green: 0.07, blue: 0.09)
-        static let border = Color.cyan.opacity(0.25)
+        // MINHDUC premium dark theme: deep navy, electric blue and restrained status colors.
+        static let bg = Color(red: 0.012, green: 0.022, blue: 0.045)
+        static let panel = Color(red: 0.045, green: 0.068, blue: 0.115)
+        static let border = Color(red: 0.20, green: 0.48, blue: 0.92).opacity(0.28)
 
-        static let neonCyan = Color.cyan
-        static let neonRed = Color(red: 1, green: 0.2, blue: 0.4)
-        static let neonGreen = Color.green
-        static let neonYellow = Color.yellow
+        static let neonCyan = Color(red: 0.27, green: 0.66, blue: 1.00)
+        static let neonRed = Color(red: 1.00, green: 0.34, blue: 0.40)
+        static let neonGreen = Color(red: 0.28, green: 0.84, blue: 0.66)
+        static let neonYellow = Color(red: 0.55, green: 0.72, blue: 1.00)
 
-        static let textSub = Color.cyan.opacity(0.6)
+        static let textSub = Color(red: 0.68, green: 0.75, blue: 0.88).opacity(0.84)
 
         static func mono(
             _ size: CGFloat,
@@ -156,10 +160,19 @@ struct HomeTabView: View {
 
         ZStack {
 
-            RobotTheme.bg
-                .ignoresSafeArea()
+            LinearGradient(
+                colors: [
+                    Color(red: 0.025, green: 0.045, blue: 0.095),
+                    RobotTheme.bg,
+                    Color(red: 0.012, green: 0.020, blue: 0.042)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .ignoresSafeArea()
 
             CyberGrid()
+                .opacity(0.28)
 
             ScrollView(showsIndicators: false) {
 
@@ -502,6 +515,14 @@ struct HomeTabView: View {
                     color: RobotTheme.neonCyan,
                     url: tutorialURL
                 )
+
+                utilityLink(
+                    title: "ANTIBAN",
+                    subtitle: "TẢI HỒ SƠ CÀI ĐẶT",
+                    icon: "shield.lefthalf.filled",
+                    color: RobotTheme.neonGreen,
+                    url: antibanURL
+                )
             }
         }
     }
@@ -552,14 +573,20 @@ struct HomeTabView: View {
                     .foregroundStyle(color)
             }
             .padding(14)
-            .background(RobotTheme.panel)
-            .clipShape(CutCornerShape(cut: 10))
-            .overlay {
-                CutCornerShape(cut: 10)
-                    .stroke(
-                        color.opacity(0.25),
-                        lineWidth: 1
+            .background {
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: [RobotTheme.panel.opacity(0.98), RobotTheme.panel.opacity(0.72)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
                     )
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .stroke(color.opacity(0.30), lineWidth: 1)
+                    }
+                    .shadow(color: color.opacity(0.09), radius: 14, x: 0, y: 7)
             }
         }
         .buttonStyle(RobotButtonStyle())
