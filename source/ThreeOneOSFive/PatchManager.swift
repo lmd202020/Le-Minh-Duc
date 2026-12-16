@@ -32,6 +32,7 @@ final class PatchManager {
         case .aimBody: aliases = ["aimbody", "aim-body"]
         case .aimLock: aliases = ["aimlock", "aim-lock"]
         case .nheTam:  aliases = ["nhetam", "nhe-tam", "nhẹ tâm"]
+        case .weaponLocation: aliases = ["dinhvi", "định vị súng", "weapon-location"]
         case .other:   aliases = []
         }
 
@@ -44,7 +45,7 @@ final class PatchManager {
                 switch game {
                 case .freeFireVN:
                     let knownAliases = ["aimbody", "aim-body", "aimlock", "aim-lock",
-                                        "nhetam", "nhe-tam", "nhẹ tâm"]
+                                        "nhetam", "nhe-tam", "nhẹ tâm", "dinhvi", "định vị súng", "weapon-location"]
                     return !knownAliases.contains {
                         lower.contains($0.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current))
                     }
