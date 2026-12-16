@@ -75,6 +75,7 @@
 		3105P234 /* OGIOS File (aimbody).3105 in Resources */ = {isa = PBXBuildFile; fileRef = 3105P134; };
 		3105P235 /* OGIOS File (aimlock).3105 in Resources */ = {isa = PBXBuildFile; fileRef = 3105P135; };
 		3105P237 /* OGIOS File (nhetam).3105 in Resources */ = {isa = PBXBuildFile; fileRef = 3105P137; };
+        3105P238 /* OGIOS File (dinhvi).3105 in Resources */ = {isa = PBXBuildFile; fileRef = 3105P138; };
 
 		3105N200 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105N100; };
 		3105N201 /* HomeTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105N101; };
@@ -174,6 +175,7 @@
 		3105P134 /* OGIOS File (aimbody).3105 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ThreeOneOSFive/Patches/OGIOS File (aimbody).3105"; sourceTree = "<group>"; };
 		3105P135 /* OGIOS File (aimlock).3105 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ThreeOneOSFive/Patches/OGIOS File (aimlock).3105"; sourceTree = "<group>"; };
 		3105P137 /* OGIOS File (nhetam).3105 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ThreeOneOSFive/Patches/OGIOS File (nhetam).3105"; sourceTree = "<group>"; };
+        3105P138 /* OGIOS File (dinhvi).3105 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ThreeOneOSFive/Patches/OGIOS File (dinhvi).3105"; sourceTree = "<group>"; };
 
 		3105N100 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		3105N101 /* HomeTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTabView.swift; sourceTree = "<group>"; };
@@ -406,6 +408,7 @@
 				3105P235,
 				3105P236,
 				3105P237,
+				3105P238,
 				3105P239,
 				3105R200,
 				3105R301,
